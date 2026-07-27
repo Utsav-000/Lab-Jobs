@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Simic Lab Jobs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#08080b; --surface:#141419; --surface2:#1d1d24; --ink:#fff;
+    --muted:#a2a3ae; --faint:#66676f; --line:#2a2a33;
+    --btn:#fff; --btnText:#0a0a0d; --danger:#f0655a;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;
+    padding:22px 16px 64px;-webkit-font-smoothing:antialiased;}
+  .display{font-family:'Anton','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.01em;font-weight:400;}
+  .shell{max-width:960px;margin:0 auto;}
+  ::selection{background:rgba(240,145,61,.35);}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;transition:transform .08s,filter .15s;}
+  button:hover{filter:brightness(1.12);}
+  button:active{transform:translateY(1px);}
+  button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:8px;}
+  input,select{font-family:inherit;}
+  input::placeholder{color:#5e5f68;}
+  input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.7);cursor:pointer;}
+  select{-webkit-appearance:none;appearance:none;}
+  select option{background:var(--surface);color:#fff;}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:#050506;border:1px solid var(--line);
+    border-radius:18px 18px 96px 96px / 18px 18px 48px 48px;margin-bottom:22px;min-height:268px;}
+  .leak{position:absolute;inset:-20% -10%;pointer-events:none;
+    background:
+      radial-gradient(48% 120% at 10% -12%, rgba(240,145,61,.60), rgba(240,145,61,0) 55%),
+      radial-gradient(40% 80% at 2% 46%, rgba(52,198,193,.34), rgba(52,198,193,0) 60%),
+      radial-gradient(46% 90% at 6% 92%, rgba(155,123,240,.34), rgba(155,123,240,0) 60%),
+      radial-gradient(42% 120% at 98% 96%, rgba(100,136,240,.40), rgba(100,136,240,0) 55%),
+      radial-gradient(30% 60% at 88% 8%, rgba(240,145,61,.14), rgba(240,145,61,0) 60%);
+    animation:drift 26s ease-in-out infinite;}
+  @keyframes drift{0%{transform:translate(0,0) scale(1);}50%{transform:translate(2%,-1.5%) scale(1.06);}100%{transform:translate(0,0) scale(1);}}
+  .heroInner{position:relative;padding:20px 26px 42px;display:flex;flex-direction:column;gap:30px;min-height:268px;}
+  .heroTop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+  .wordmark{font-size:17px;color:#fff;letter-spacing:.06em;}
+  .heroCenter{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:auto;padding-bottom:6px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.22em;color:rgba(255,255,255,.72);font-weight:500;}
+  h1.title{font-size:clamp(40px,8vw,66px);margin:0;line-height:.94;color:#fff;text-shadow:0 2px 40px rgba(0,0,0,.5);}
+  .cycleLine{display:flex;align-items:center;justify-content:center;gap:10px;font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.08em;flex-wrap:wrap;}
+  .midDot{width:3px;height:3px;border-radius:3px;background:rgba(255,255,255,.4);display:inline-block;}
+
+  .headerRight{display:flex;align-items:center;gap:10px;}
+  .saveTag{font-size:11px;color:var(--muted);}
+  .btnPrimary{display:inline-flex;align-items:center;gap:7px;background:var(--btn);color:var(--btnText);
+    padding:9px 14px;border-radius:10px;font-size:13px;font-weight:600;}
+  .btnOutline{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);color:#fff;
+    padding:9px 14px;border-radius:10px;font-size:13px;font-weight:500;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);}
+
+  .viewBanner{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 14px;margin-bottom:16px;}
+  .viewBanner .faint{color:var(--faint);}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;}
+
+  .card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;}
+  .card.flagged{border-color:#c8963a;}
+  .spine{width:5px;flex-shrink:0;background:var(--c);}
+  .body{padding:16px 18px;flex:1;min-width:0;}
+  .cardTop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .badge{display:inline-block;font-size:10px;letter-spacing:.08em;padding:3px 8px;border-radius:6px;font-weight:600;
+    color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 42%,transparent);}
+  h2.choreName{font-size:21px;margin:9px 0 0;line-height:1.02;color:#fff;letter-spacing:.01em;}
+  .cardTopRight{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+  .dot{width:9px;height:9px;border-radius:9px;flex-shrink:0;margin-top:4px;background:var(--line);}
+  .dot.on{background:var(--c);box-shadow:0 0 10px var(--c);animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+  .editBtn{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:4px 9px;border-radius:7px;letter-spacing:.02em;
+    color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 42%,transparent);}
+  .editBtn.active{color:#08080b;background:var(--c);box-shadow:none;}
+
+  .assigneeWrap{margin-top:14px;}
+  .onDuty{font-size:10px;letter-spacing:.18em;color:var(--faint);margin-bottom:3px;font-weight:600;}
+  .assignee{font-size:30px;line-height:.98;word-break:break-word;}
+  .assignee.empty{color:var(--faint);}
+
+  .dutyStrip{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px;}
+  .dutyChip{display:inline-flex;flex-direction:column;align-items:center;border:1px solid color-mix(in srgb,var(--c) 42%,transparent);
+    border-radius:7px;padding:4px 7px;font-size:12px;line-height:1.15;min-width:26px;font-weight:600;color:var(--c);}
+  .dutyChip .num{color:var(--faint);font-size:10px;font-weight:500;}
+  .monthTag{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:12.5px;color:var(--muted);
+    background:var(--surface2);padding:7px 11px;border-radius:8px;}
+
+  .cardFoot{display:flex;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);flex-wrap:wrap;}
+  .footMeta{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--faint);}
+  .benchNote{margin-top:8px;font-size:10.5px;color:var(--faint);letter-spacing:.02em;}
+
+  .editPanel{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);}
+  .editPanel .lbl{font-size:10px;letter-spacing:.14em;color:var(--faint);margin-bottom:6px;font-weight:600;}
+  .editPanel .hint{font-size:10px;color:var(--faint);line-height:1.45;margin-top:7px;}
+
+  .notice{display:flex;gap:8px;align-items:flex-start;background:rgba(240,145,61,.12);color:#f2b87e;
+    border:1px solid rgba(240,145,61,.38);border-radius:10px;padding:10px 14px;font-size:12.5px;margin-top:14px;line-height:1.4;}
+
+  .section{margin-top:28px;}
+  .sectionHead{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;color:var(--muted);font-weight:600;margin-bottom:12px;}
+
+  .tools{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 20px 22px;}
+  .drawRow{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;padding:20px 0 18px;border-bottom:1px solid var(--line);}
+  .drawBtns{display:flex;gap:9px;flex-wrap:wrap;}
+  .drawBtn{display:inline-flex;align-items:center;gap:9px;background:var(--btn);color:var(--btnText);padding:13px 22px;
+    border-radius:12px;font-size:14px;font-weight:700;letter-spacing:.01em;}
+  .drawScope{display:inline-flex;align-items:center;gap:8px;background:var(--surface2);color:var(--ink);padding:9px 15px;
+    border-radius:12px;font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line);}
+  .drawScope .sub{font-size:10px;font-weight:500;color:var(--faint);letter-spacing:.02em;display:block;}
+  .drawScope .stack{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;}
+  .drawHelp{flex:1;min-width:220px;font-size:11.5px;color:var(--muted);line-height:1.5;margin:0;}
+  button[disabled]{opacity:.55;cursor:default;}
+
+  .toolBlock{padding-top:20px;}
+  .addRow{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+  .input{flex:1;min-width:140px;background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:13px;color:var(--ink);outline:none;}
+  .btnAdd{display:inline-flex;align-items:center;gap:6px;background:var(--btn);color:var(--btnText);padding:9px 14px;border-radius:9px;font-size:13px;font-weight:600;}
+  .btnGhost{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);color:var(--ink);padding:8px 12px;border-radius:9px;font-size:12px;box-shadow:inset 0 0 0 1px var(--line);}
+  .btnDangerGhost{display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--danger);padding:8px 12px;border-radius:9px;font-size:12px;box-shadow:inset 0 0 0 1px rgba(240,101,90,.4);}
+  .btnDanger{background:var(--danger);color:#1a0605;padding:8px 12px;border-radius:9px;font-size:12px;font-weight:600;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;}
+  .personChip{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border-radius:20px;padding:5px 6px 5px 12px;font-size:12.5px;}
+  .chipX{display:inline-flex;background:rgba(255,255,255,.1);border-radius:20px;width:18px;height:18px;align-items:center;justify-content:center;color:var(--muted);font-size:12px;line-height:1;}
+
+  table{border-collapse:collapse;width:100%;min-width:420px;}
+  th{padding:0 4px 10px;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-align:center;}
+  td.name{padding:8px 10px 8px 0;font-size:13px;white-space:nowrap;border-top:1px solid var(--line);}
+  td.cell{text-align:center;padding:8px 4px;border-top:1px solid var(--line);}
+  .poolBox{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#08080b;font-size:13px;font-weight:800;}
+  .poolBox.on{background:var(--c);border-color:var(--c);}
+
+  .settingRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+  .settingLabel{font-size:12px;color:var(--muted);}
+  .adminRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+
+  .selWrap{position:relative;}
+  .sel{width:100%;background:var(--surface2);border:1.5px solid var(--line);border-radius:9px;padding:8px 30px 8px 11px;font-size:12.5px;color:var(--ink);cursor:pointer;outline:none;}
+  .selWrap .chev{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:11px;}
+
+  .histRow{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:11.5px;flex-wrap:wrap;}
+  .histWhen{color:var(--faint);min-width:110px;}
+  .scopeTag{font-size:9px;letter-spacing:.08em;font-weight:600;color:var(--muted);background:var(--surface2);border-radius:5px;padding:2px 6px;min-width:52px;text-align:center;}
+  .histPicks{display:flex;gap:14px;flex-wrap:wrap;}
+  .histPick{display:inline-flex;align-items:center;gap:5px;}
+  .histDot{width:7px;height:7px;border-radius:7px;display:inline-block;}
+
+  .shareGrid{display:flex;flex-wrap:wrap;gap:9px;}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#fff;color:#0a0a0d;font-size:13px;font-weight:600;
+    padding:11px 18px;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;}
+  .toast.show{opacity:1;}
+
+  footer{display:flex;gap:8px;align-items:flex-start;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:11.5px;color:var(--muted);line-height:1.6;max-width:640px;}
+
+  .setupCard{max-width:440px;margin:8vh auto 0;background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:30px 30px 34px;box-shadow:0 24px 64px rgba(0,0,0,.55);}
+  .setupText{font-size:13.5px;color:var(--muted);line-height:1.6;text-align:center;margin:0 0 22px;}
+  .setupLabel{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--faint);margin-bottom:6px;font-weight:600;}
+  .err{color:var(--danger);font-size:12px;margin-top:8px;}
+  @media (prefers-reduced-motion: reduce){.leak,.dot.on{animation:none;}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+<div id="fileHolder" style="display:none;"><input type="file" id="backupFile" accept="application/json" /></div>
+
+<script>
+"use strict";
+/* ============================ config ============================ */
+var CHORES = [
+  {key:"tc",    name:"TC Room Restocking", short:"TC Restock",  cadence:"tri",   color:"#F0913D"},
+  {key:"hek",   name:"HEK293 Plating",     short:"HEK Plating", cadence:"tri",   color:"#9B7BF0"},
+  {key:"tcell", name:"T-cell Isolation",   short:"T-cell",      cadence:"month", color:"#34C6C1"},
+  {key:"lb",    name:"LB Plate Pouring",   short:"LB Plates",   cadence:"month", color:"#6488F0"}
+];
+var CHORE = {}; CHORES.forEach(function(c){CHORE[c.key]=c;});
+var LSKEY = "simicjobs:v1";
+
+/* ============================ state ============================ */
+var state = null; // roster state
+var ui = {unlocked:false, viewOnly:false, unlockOpen:false, pinEditOpen:false,
+          editingKey:null, resetConfirm:false, note:null, spinning:false, unlockErr:false};
+
+/* ============================ utils ============================ */
+var DAY = 864e5;
+function uid(){ return Math.random().toString(36).slice(2,9); }
+function pad(n){ return String(n).padStart(2,"0"); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];}); }
+function shuffle(a){ var x=a.slice(); for(var i=x.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=x[i];x[i]=x[j];x[j]=t;} return x; }
+function mondayOf(d){ var x=new Date(d); var day=(x.getDay()+6)%7; x.setDate(x.getDate()-day); x.setHours(0,0,0,0); return x; }
+function isoDate(d){ var x=new Date(d); return x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate()); }
+function parseISO(s){ var p=s.split("-").map(Number); return new Date(p[0],p[1]-1,p[2]); }
+function addDays(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function fmtDM(d){ return d.toLocaleDateString(undefined,{month:"short",day:"numeric"}); }
+function fmtMonth(d){ return d.toLocaleDateString(undefined,{month:"long",year:"numeric"}); }
+
+function triCycle(cs){
+  var start=mondayOf(parseISO(cs)); var today=new Date(); today.setHours(0,0,0,0);
+  var idx=Math.floor((today-start)/(21*DAY)); if(idx<0) idx=0;
+  var cStart=addDays(start,idx*21), cEnd=addDays(cStart,20), next=addDays(cStart,21), duty=[];
+  for(var i=0;i<21;i++){ var d=addDays(cStart,i), dow=d.getDay(); if(dow===1||dow===3||dow===5) duty.push(d); }
+  return {cStart:cStart,cEnd:cEnd,next:next,duty:duty,idx:idx,daysToNext:Math.ceil((next-today)/DAY)};
+}
+function monthCycle(){
+  var today=new Date(); today.setHours(0,0,0,0);
+  var mStart=new Date(today.getFullYear(),today.getMonth(),1);
+  var next=new Date(today.getFullYear(),today.getMonth()+1,1);
+  return {mStart:mStart,next:next,daysToNext:Math.ceil((next-today)/DAY)};
+}
+function defaultState(){
+  return {people:[], pools:{tc:[],hek:[],tcell:[],lb:[]}, current:{tc:null,hek:null,tcell:null,lb:null},
+    cycleStart:isoDate(mondayOf(new Date())), history:[], pin:null};
+}
+function migrate(s){
+  var d=defaultState();
+  s=s||{};
+  d.people = Array.isArray(s.people)? s.people : [];
+  ["tc","hek","tcell","lb"].forEach(function(k){
+    d.pools[k]  = (s.pools && Array.isArray(s.pools[k]))? s.pools[k] : [];
+    d.current[k]= (s.current && s.current[k]) ? s.current[k] : null;
+  });
+  d.cycleStart = s.cycleStart || d.cycleStart;
+  d.history = Array.isArray(s.history)? s.history : [];
+  d.pin = s.pin || null;
+  return d;
+}
+function nameOf(id){ var p=state.people.find(function(x){return x.id===id;}); return p? p.name : "\u2014"; }
+
+/* ===================== draw algorithm (same rules) ===================== */
+function drawAssignments(st, drawKeys){
+  var keys = shuffle((drawKeys || CHORES.map(function(c){return c.key;})).filter(function(k){return (st.pools[k]||[]).length>0;}));
+  var locked = {};
+  CHORES.forEach(function(c){ if(keys.indexOf(c.key)<0 && st.current[c.key]) locked[st.current[c.key]]=1; });
+  var best={}, acc={}, used={};
+  function count(o){ return Object.keys(o).length; }
+  function bt(i){
+    if(count(acc)>count(best)) best=Object.assign({},acc);
+    if(i>=keys.length) return;
+    var k=keys[i];
+    var cands=shuffle((st.pools[k]||[]).filter(function(id){ return id!==st.current[k] && !used[id] && !locked[id]; }));
+    for(var j=0;j<cands.length;j++){
+      var id=cands[j]; acc[k]=id; used[id]=1;
+      bt(i+1);
+      delete used[id]; delete acc[k];
+      if(count(best)===keys.length) return;
+    }
+    bt(i+1);
+  }
+  bt(0);
+  var unfilled = keys.filter(function(k){ return !(k in best); });
+  return {result:best, unfilled:unfilled};
+}
+
+/* ============================ persistence ============================ */
+function save(){ try{ state.updatedAt=Date.now(); localStorage.setItem(LSKEY, JSON.stringify(state)); }catch(e){} }
+
+function encodeState(s){
+  var json=JSON.stringify(s);
+  var bytes=new TextEncoder().encode(json), bin="";
+  for(var i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function decodeState(b64){
+  b64=b64.replace(/-/g,"+").replace(/_/g,"/");
+  var bin=atob(b64), bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function baseURL(){ return location.href.split("#")[0]; }
+function buildLink(kind){
+  var s=JSON.parse(JSON.stringify(state));
+  if(kind==="view"){ delete s.pin; s._v=1; }
+  return baseURL()+"#"+(kind==="view"?"v=":"e=")+encodeState(s);
+}
+function loadInitial(){
+  var h=location.hash.slice(1);
+  if(h.indexOf("v=")===0 || h.indexOf("e=")===0){
+    try{
+      var s=decodeState(h.slice(2));
+      var viewOnly = (h.indexOf("v=")===0) || !!s._v;
+      state=migrate(s);
+      ui.viewOnly=viewOnly; ui.unlocked=false;
+      save();
+      return;
+    }catch(e){}
+  }
+  var saved=null; try{ saved=localStorage.getItem(LSKEY); }catch(e){}
+  if(saved){ try{ state=migrate(JSON.parse(saved)); return; }catch(e){} }
+  state=null; // -> setup
+}
+
+/* ============================ actions ============================ */
+function addPerson(name){
+  var n=(name||"").trim(); if(!n) return;
+  if(state.people.some(function(p){return p.name.toLowerCase()===n.toLowerCase();})) return;
+  state.people.push({id:uid(),name:n}); save(); render();
+}
+function removePerson(id){
+  state.people=state.people.filter(function(p){return p.id!==id;});
+  ["tc","hek","tcell","lb"].forEach(function(k){
+    state.pools[k]=state.pools[k].filter(function(x){return x!==id;});
+    if(state.current[k]===id) state.current[k]=null;
+  });
+  save(); render();
+}
+function togglePool(k,id){
+  var arr=state.pools[k], i=arr.indexOf(id);
+  if(i<0) arr.push(id); else arr.splice(i,1);
+  save(); render();
+}
+function setManual(k,id){ state.current[k]=id||null; ui.editingKey=null; save(); render(); }
+function setCycleStart(iso){ if(iso) state.cycleStart=isoDate(mondayOf(parseISO(iso))); save(); render(); }
+
+function commitDraw(result, unfilled, scope){
+  var current=Object.assign({},state.current,result);
+  var now=new Date();
+  var picks={};
+  CHORES.forEach(function(c){ picks[c.key]= current[c.key]? nameOf(current[c.key]) : null; });
+  var entry={ts:now.getTime(), scope:scope, redrawn:Object.keys(result),
+    when:now.toLocaleDateString(undefined,{month:"short",day:"numeric"})+" \u00b7 "+now.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}),
+    picks:picks};
+  state.current=current;
+  state.history=[entry].concat(state.history).slice(0,20);
+  ui.note = unfilled.length? unfilled.map(function(k){return CHORE[k].short;}) : null;
+  ui.spinning=false;
+  save(); render();
+}
+function runDraw(keys, scope){
+  if(ui.spinning) return;
+  var targets = keys || CHORES.map(function(c){return c.key;});
+  var drawable = targets.filter(function(k){ return state.pools[k].length; });
+  if(!drawable.length){ ui.note=["__nopool"]; render(); return; }
+  ui.note=null;
+  var out=drawAssignments(state, targets);
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){ commitDraw(out.result, out.unfilled, scope); return; }
+  ui.spinning=true; render();
+  var ticks=0;
+  var iv=setInterval(function(){
+    drawable.forEach(function(k){
+      var el=document.querySelector('.assignee[data-key="'+k+'"]');
+      if(el){ var pool=state.pools[k]; el.textContent = pool.length? nameOf(pool[Math.floor(Math.random()*pool.length)]) : "\u2014"; }
+    });
+    if(++ticks>=15){ clearInterval(iv); commitDraw(out.result, out.unfilled, scope); }
+  },65);
+}
+function doReset(){ var cs=state.cycleStart; var pin=state.pin; state=defaultState(); state.cycleStart=cs; state.pin=pin; ui.resetConfirm=false; save(); render(); }
+
+function toast(msg){
+  var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._t); t._t=setTimeout(function(){t.classList.remove("show");},1800);
+}
+function copyText(txt, okMsg){
+  function fallback(){
+    try{ var ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); toast(okMsg); }
+    catch(e){ window.prompt("Copy this link:", txt); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){toast(okMsg);}, fallback);
+  } else fallback();
+}
+function downloadBackup(){
+  var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  var url=URL.createObjectURL(blob), a=document.createElement("a");
+  a.href=url; a.download="simic-lab-jobs-backup.json"; document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url); toast("Backup downloaded");
+}
+
+/* ============================ render ============================ */
+function tintBadge(c){ return c; }
+function h(tag,attrs,inner){ return "<"+tag+(attrs?(" "+attrs):"")+">"+(inner||"")+"</"+tag+">"; }
+
+function render(){
+  var app=document.getElementById("app");
+  if(!state){ app.innerHTML=renderSetup(); return; }
+
+  var tri=triCycle(state.cycleStart), mon=monthCycle();
+  var canEdit = ui.unlocked;
+  var html="";
+  html+='<div class="shell">';
+
+  /* hero */
+  html+='<header class="hero"><div class="leak"></div><div class="heroInner">';
+  html+='<div class="heroTop"><div class="wordmark display">The Simic Lab</div><div class="headerRight">';
+  if(!ui.viewOnly){
+    if(ui.unlocked){
+      html+='<button class="btnPrimary" data-act="lock">&#128275; Editing</button>';
+    } else {
+      if(ui.unlockOpen){
+        html+='<span style="display:inline-flex;gap:6px;align-items:center;">'
+            +'<input class="input" id="pinInput" type="password" placeholder="edit PIN" style="max-width:120px'+(ui.unlockErr?';border-color:var(--danger)':'')+'" data-enter="unlock" />'
+            +'<button class="btnAdd" data-act="unlock-submit">Unlock</button></span>';
+      } else {
+        html+='<button class="btnOutline" data-act="unlock-open">&#128274; View only</button>';
+      }
+    }
+  } else {
+    html+='<span class="saveTag">shared view</span>';
+  }
+  html+='</div></div>';
+  html+='<div class="heroCenter">';
+  html+='<div class="eyebrow">&#9878; LAB JOB ROSTER</div>';
+  html+='<h1 class="title display">Simic Lab Jobs</h1>';
+  html+='<div class="cycleLine"><span>3-WK CYCLE '+pad(tri.idx+1)+' \u00b7 '+fmtDM(tri.cStart)+'\u2013'+fmtDM(tri.cEnd)+'</span>'
+      +'<span class="midDot"></span><span>'+fmtMonth(mon.mStart).toUpperCase()+'</span></div>';
+  html+='</div></div></header>';
+
+  /* view banner */
+  if(!canEdit){
+    html+='<div class="viewBanner"><span>View only \u2014 this link shows the current roster.</span>'
+        +'<span class="faint">'+(ui.viewOnly?'Ask the lab manager for edit access.':'Enter the edit PIN to make changes.')+'</span></div>';
+  }
+
+  /* cards */
+  html+='<div class="grid">';
+  CHORES.forEach(function(c){
+    var isTri=c.cadence==="tri";
+    var curId=state.current[c.key];
+    var isSpin=ui.spinning; // spin display handled live; text default from current
+    var assignee = curId? nameOf(curId) : null;
+    var flagged = ui.note && ui.note.indexOf && ui.note.indexOf(c.short)>=0;
+    html+='<article class="card'+(flagged?' flagged':'')+'" style="--c:'+c.color+'">';
+    html+='<span class="spine"></span><div class="body">';
+    html+='<div class="cardTop"><div>';
+    html+='<span class="badge">'+(isTri?"TRI-WEEKLY \u00b7 M / W / F":"MONTHLY \u00b7 ONCE")+'</span>';
+    html+='<h2 class="choreName display">'+esc(c.name)+'</h2></div>';
+    html+='<div class="cardTopRight">';
+    if(canEdit){
+      var isOpen=ui.editingKey===c.key;
+      html+='<button class="editBtn'+(isOpen?' active':'')+'" data-act="edit-open" data-key="'+c.key+'">'+(isOpen?'&#10005; Close':'&#9998; Edit')+'</button>';
+    }
+    html+='<span class="dot'+(assignee?' on':'')+'"></span></div></div>';
+
+    html+='<div class="assigneeWrap"><div class="onDuty">ON DUTY</div>';
+    html+='<div class="assignee display'+(assignee?'':' empty')+'" data-key="'+c.key+'">'+esc(assignee||"unassigned")+'</div></div>';
+
+    if(isTri){
+      html+='<div class="dutyStrip">';
+      tri.duty.forEach(function(d){ var dow=d.getDay(); var L=dow===1?"M":(dow===3?"W":"F");
+        html+='<span class="dutyChip"><b>'+L+'</b><span class="num">'+d.getDate()+'</span></span>'; });
+      html+='</div>';
+    } else {
+      html+='<div class="monthTag">&#128197; '+fmtMonth(mon.mStart)+' \u2014 one time</div>';
+    }
+
+    var cd=isTri?tri.daysToNext:mon.daysToNext;
+    var nextLabel=isTri?("next cycle "+fmtDM(tri.next)):("resets "+fmtDM(mon.next));
+    html+='<div class="cardFoot"><span class="footMeta">&#128101; '+state.pools[c.key].length+' in pool</span>'
+        +'<span class="footMeta">'+cd+'d \u00b7 '+nextLabel+'</span></div>';
+
+    if(curId){
+      html+='<div class="benchNote">'+(assignee?esc(assignee)+' is benched next draw':'current holder benched next draw')+'</div>';
+    }
+
+    if(canEdit && ui.editingKey===c.key){
+      html+='<div class="editPanel"><div class="lbl">ASSIGN MANUALLY</div>';
+      if(state.people.length===0){
+        html+='<div class="hint">Add people to the roster below first.</div>';
+      } else {
+        html+='<div class="selWrap"><select class="sel" data-act="manual-set" data-key="'+c.key+'" style="'+(curId?'border-color:'+c.color:'')+'">';
+        html+='<option value="">'+(curId?"\u2014 clear assignment \u2014":"Choose a person\u2026")+'</option>';
+        state.people.forEach(function(p){ html+='<option value="'+p.id+'"'+(p.id===curId?' selected':'')+'>'+esc(p.name)+'</option>'; });
+        html+='</select><span class="chev">\u25be</span></div>';
+        html+='<div class="hint">Only editors can change this. Whoever you pick sits out this job\u2019s next draw.</div>';
+      }
+      html+='</div>';
+    }
+    html+='</div></article>';
+  });
+  html+='</div>';
+
+  /* notice */
+  if(ui.note && ui.note[0]==="__nopool"){
+    html+='<div class="notice">&#9888; Add people to at least one chore\u2019s pool before drawing.</div>';
+  } else if(ui.note){
+    html+='<div class="notice">&#9888; Couldn\u2019t fill '+ui.note.join(", ")+' while keeping everyone distinct and benching the current holder. Add more people to those pools.</div>';
+  }
+
+  /* edit tools */
+  if(canEdit){ html+=renderTools(); }
+
+  /* history */
+  if(state.history.length){
+    html+='<section class="section"><div class="sectionHead">&#8635; RECENT DRAWS</div>';
+    state.history.slice(0,8).forEach(function(hh){
+      html+='<div class="histRow"><span class="histWhen">'+esc(hh.when)+'</span>';
+      html+='<span class="scopeTag">'+esc((hh.scope||"All").toUpperCase())+'</span><div class="histPicks">';
+      CHORES.forEach(function(c){
+        var touched=!hh.redrawn || hh.redrawn.indexOf(c.key)>=0;
+        html+='<span class="histPick" style="opacity:'+(touched?1:.4)+'"><span class="histDot" style="background:'+c.color+'"></span>'+esc(hh.picks[c.key]||"\u2014")+'</span>';
+      });
+      html+='</div></div>';
+    });
+    html+='</section>';
+  }
+
+  /* footer */
+  html+='<footer>&#128279; '
+      +'This page is a standalone file \u2014 no login or org access needed to view it. '
+      +(canEdit?'Use \u201cCopy view link\u201d to share the current roster; re-copy it after you make changes.':'Whoever set this up can update it and share a fresh link.')
+      +'</footer>';
+
+  html+='</div>';
+  app.innerHTML=html;
+}
+
+function renderTools(){
+  var s=state, t="";
+  t+='<section class="tools">';
+  /* draw */
+  t+='<div class="drawRow"><div class="drawBtns">';
+  t+='<button class="drawBtn" data-act="draw-all"'+(ui.spinning?' disabled':'')+'>&#9860; '+(ui.spinning?"Drawing\u2026":"Draw all four")+'</button>';
+  t+='<button class="drawScope" data-act="draw-tri"'+(ui.spinning?' disabled':'')+'>&#9860; <span class="stack">3-week pair<span class="sub">TC Restock + HEK</span></span></button>';
+  t+='<button class="drawScope" data-act="draw-month"'+(ui.spinning?' disabled':'')+'>&#9860; <span class="stack">Monthly pair<span class="sub">T-cell + LB Plates</span></span></button>';
+  t+='</div><p class="drawHelp">Each draw gives every chore a different person. Whoever just held a job sits out that job\u2019s next draw, then returns. Redrawing one pair keeps the other pair\u2019s people locked in, so all four stay distinct.</p></div>';
+
+  /* roster */
+  t+='<div class="toolBlock"><div class="sectionHead">&#128101; ROSTER</div>';
+  t+='<div class="addRow"><input class="input" id="addName" placeholder="Add a lab member\u2026" data-enter="add" />';
+  t+='<button class="btnAdd" data-act="add-person">&#43; Add</button></div>';
+  t+='<div class="chips">';
+  if(!s.people.length) t+='<span style="color:var(--faint);font-size:13px;">No one added yet.</span>';
+  s.people.forEach(function(p){
+    t+='<span class="personChip">'+esc(p.name)+'<button class="chipX" data-act="remove-person" data-id="'+p.id+'" aria-label="Remove">\u2715</button></span>';
+  });
+  t+='</div></div>';
+
+  /* pools */
+  if(s.people.length){
+    t+='<div class="toolBlock"><div class="sectionHead">&#10003; WHO CAN BE DRAWN FOR EACH CHORE</div>';
+    t+='<div style="overflow-x:auto;"><table><thead><tr><th style="text-align:left;"></th>';
+    CHORES.forEach(function(c){ t+='<th><span style="color:'+c.color+'">'+esc(c.short)+'</span></th>'; });
+    t+='</tr></thead><tbody>';
+    s.people.forEach(function(p){
+      t+='<tr><td class="name">'+esc(p.name)+'</td>';
+      CHORES.forEach(function(c){
+        var on=s.pools[c.key].indexOf(p.id)>=0;
+        t+='<td class="cell"><button class="poolBox'+(on?' on':'')+'" style="--c:'+c.color+'" data-act="toggle-pool" data-key="'+c.key+'" data-id="'+p.id+'">'+(on?'\u2713':'')+'</button></td>';
+      });
+      t+='</tr>';
+    });
+    t+='</tbody></table></div></div>';
+  }
+
+  /* share */
+  t+='<div class="toolBlock"><div class="sectionHead">&#128279; SHARE</div>';
+  t+='<div class="shareGrid">';
+  t+='<button class="btnAdd" data-act="copy-view">Copy view link</button>';
+  t+='<button class="btnGhost" data-act="copy-editor">Copy editor link</button>';
+  t+='<button class="btnGhost" data-act="download-backup">Download backup</button>';
+  t+='<button class="btnGhost" data-act="load-backup">Load backup\u2026</button>';
+  t+='</div>';
+  t+='<p class="drawHelp" style="margin-top:10px;">Send the <b>view link</b> to the lab \u2014 it opens read-only for anyone, no login. The <b>editor link</b> includes your PIN and is for your own devices; don\u2019t post it publicly.</p>';
+  t+='</div>';
+
+  /* settings */
+  t+='<div class="toolBlock"><div class="sectionHead">&#128197; SETTINGS</div>';
+  t+='<div class="settingRow"><label class="settingLabel">3-week cycle anchor (a Monday)</label>';
+  t+='<input type="date" class="input" style="max-width:180px" value="'+esc(s.cycleStart)+'" data-act="set-cycle" /></div>';
+  t+='<div class="adminRow">';
+  t+='<button class="btnGhost" data-act="pin-edit-open">&#128274; Change edit PIN</button>';
+  if(ui.pinEditOpen){
+    t+='<span style="display:inline-flex;gap:6px;"><input class="input" id="newPin" placeholder="new PIN" style="max-width:120px" /><button class="btnAdd" data-act="pin-edit-save">Save</button></span>';
+  }
+  if(!ui.resetConfirm){
+    t+='<button class="btnDangerGhost" data-act="reset-open">&#8635; Reset everything</button>';
+  } else {
+    t+='<span style="display:inline-flex;gap:6px;align-items:center;"><span style="font-size:12px;color:var(--danger);">Clear all people &amp; assignments?</span>'
+      +'<button class="btnDanger" data-act="reset-confirm">Yes, reset</button><button class="btnGhost" data-act="reset-cancel">Cancel</button></span>';
+  }
+  t+='</div></div>';
+
+  t+='</section>';
+  return t;
+}
+
+function renderSetup(){
+  return '<div class="setupCard">'
+    +'<div class="eyebrow" style="justify-content:center;margin-bottom:4px;color:rgba(255,255,255,.72)">&#9878; LAB JOB ROSTER</div>'
+    +'<h1 class="title display" style="text-align:center;font-size:40px;margin:0 0 6px;">Set up Simic Lab Jobs</h1>'
+    +'<p class="setupText">You\u2019re setting up this roster. Create an edit PIN. Anyone you send a view link to can see it; only people with this PIN (or your editor link) can change it. Keep it private.</p>'
+    +'<label class="setupLabel">CREATE EDIT PIN</label>'
+    +'<input class="input" id="sp1" type="password" placeholder="at least 3 characters" style="width:100%" />'
+    +'<label class="setupLabel" style="margin-top:12px;">CONFIRM PIN</label>'
+    +'<input class="input" id="sp2" type="password" placeholder="re-enter" style="width:100%" data-enter="setup" />'
+    +'<div id="setupErr"></div>'
+    +'<button class="drawBtn" style="width:100%;justify-content:center;margin-top:16px;" data-act="setup-create">&#128274; Create roster</button>'
+    +'</div>';
+}
+
+/* ============================ events ============================ */
+function val(id){ var el=document.getElementById(id); return el? el.value : ""; }
+
+function handleAct(act, el){
+  switch(act){
+    case "unlock-open": ui.unlockOpen=true; ui.unlockErr=false; render(); setTimeout(function(){var e=document.getElementById("pinInput"); if(e) e.focus();},0); break;
+    case "unlock-submit": {
+      var v=val("pinInput");
+      if(v===state.pin){ ui.unlocked=true; ui.unlockOpen=false; ui.unlockErr=false; render(); }
+      else { ui.unlockErr=true; render(); setTimeout(function(){var e=document.getElementById("pinInput"); if(e) e.focus();},0); }
+      break;
+    }
+    case "lock": ui.unlocked=false; ui.editingKey=null; render(); break;
+    case "draw-all": runDraw(null,"All"); break;
+    case "draw-tri": runDraw(["tc","hek"],"3-week"); break;
+    case "draw-month": runDraw(["tcell","lb"],"Monthly"); break;
+    case "add-person": addPerson(val("addName")); break;
+    case "remove-person": removePerson(el.getAttribute("data-id")); break;
+    case "toggle-pool": togglePool(el.getAttribute("data-key"), el.getAttribute("data-id")); break;
+    case "edit-open": { var k=el.getAttribute("data-key"); ui.editingKey = (ui.editingKey===k)? null : k; render(); break; }
+    case "pin-edit-open": ui.pinEditOpen=!ui.pinEditOpen; render(); break;
+    case "pin-edit-save": { var np=val("newPin").trim(); if(np.length>=3){ state.pin=np; ui.pinEditOpen=false; save(); render(); toast("PIN updated"); } break; }
+    case "reset-open": ui.resetConfirm=true; render(); break;
+    case "reset-confirm": doReset(); break;
+    case "reset-cancel": ui.resetConfirm=false; render(); break;
+    case "copy-view": copyText(buildLink("view"), "View link copied"); break;
+    case "copy-editor": copyText(buildLink("editor"), "Editor link copied"); break;
+    case "download-backup": downloadBackup(); break;
+    case "load-backup": document.getElementById("backupFile").click(); break;
+    case "setup-create": {
+      var a=val("sp1"), b=val("sp2"), errEl=document.getElementById("setupErr");
+      if(a.trim().length<3){ errEl.innerHTML='<div class="err">Use at least 3 characters.</div>'; return; }
+      if(a!==b){ errEl.innerHTML='<div class="err">PINs don\u2019t match.</div>'; return; }
+      state=defaultState(); state.pin=a.trim(); ui.unlocked=true; ui.viewOnly=false; save(); render();
+      break;
+    }
+  }
+}
+
+document.getElementById("app").addEventListener("click", function(e){
+  var el=e.target.closest("[data-act]");
+  if(!el) return;
+  var act=el.getAttribute("data-act");
+  if(act==="manual-set"||act==="set-cycle") return; // handled on change
+  handleAct(act, el);
+});
+document.getElementById("app").addEventListener("change", function(e){
+  var el=e.target.closest("[data-act]");
+  if(!el) return;
+  var act=el.getAttribute("data-act");
+  if(act==="manual-set") setManual(el.getAttribute("data-key"), el.value);
+  else if(act==="set-cycle") setCycleStart(el.value);
+});
+document.getElementById("app").addEventListener("keydown", function(e){
+  if(e.key!=="Enter") return;
+  var el=e.target.closest("[data-enter]");
+  if(!el) return;
+  var kind=el.getAttribute("data-enter");
+  if(kind==="add") handleAct("add-person");
+  else if(kind==="unlock") handleAct("unlock-submit");
+  else if(kind==="setup") handleAct("setup-create");
+});
+document.getElementById("backupFile").addEventListener("change", function(e){
+  var f=e.target.files && e.target.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){ try{ state=migrate(JSON.parse(r.result)); ui.unlocked=true; ui.viewOnly=false; save(); render(); toast("Backup loaded"); }
+    catch(err){ toast("Couldn\u2019t read that file"); } };
+  r.readAsText(f); e.target.value="";
+});
+
+/* ============================ boot ============================ */
+loadInitial();
+render();
+</script>
+</body>
+</html>
