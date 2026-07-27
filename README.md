@@ -1,1 +1,1 @@
-Open the Index file to see the Lab Job Roster
+Click Link to view Lab Jobs: https://utsav-000.github.io/Lab-Jobs/
